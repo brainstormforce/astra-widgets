@@ -281,13 +281,13 @@ if ( ! class_exists( 'Astra_Widget_Social_Profiles' ) ) :
 						'font-size' => astra_widget_get_css_value( $icon_width, 'px' ),
 					),
 					$id_base . ' .astra-widget-social-profiles-inner li > a .ast-widget-icon' => array(
-						'margin-right' => esc_attr( $space_btn_icon_text ) . 'px',
+						'margin-right' => astra_widget_get_css_value( $space_btn_icon_text, 'px' ),
 					),
 					$id_base . ' .astra-widget-social-profiles-inner.stack li > a ' => array(
-						'padding-bottom' => esc_attr( $space_btn_social_profiles ) . 'px',
+						'padding-bottom' => astra_widget_get_css_value( $space_btn_social_profiles, 'px' ),
 					),
 					$id_base . ' .astra-widget-social-profiles-inner.inline li > a ' => array(
-						'padding-right' => esc_attr( $space_btn_social_profiles ) . 'px',
+						'padding-right' => astra_widget_get_css_value( $space_btn_social_profiles, 'px' ),
 					),
 					$id_base . ' .astra-widget-social-profiles-inner.inline li:last-child a ' => array(
 						'padding-right' => '0',
@@ -340,14 +340,17 @@ if ( ! class_exists( 'Astra_Widget_Social_Profiles' ) ) :
 						<?php
 						foreach ( $list as $index => $list ) {
 							$target = ( 'same-page' === $list['link-target'] ) ? '_self' : '_blank';
-							$rel    = ( 'enable' === $list['nofollow'] ) ? 'noopener nofollow' : '';
+							$rel    = ( 'enable' === $list['nofollow'] ) ? 'noopener nofollow' : ( '_blank' === $target ? 'noopener' : '' );
 
 							$list_data = json_decode( $list['icon'] );
+
+							// Prefer the profile title as the accessible name, and fall back to the icon name.
+							$link_label = ! empty( $list['title'] ) ? $list['title'] : ( is_object( $list_data ) ? $list_data->name : '' );
 
 							$trimmed = str_replace( 'astra-icon-', '', $list['icon'] );
 							?>
 							<li>
-								<a href="<?php echo isset( $list['link'] ) ? esc_url( $list['link'] ) : '#'; ?>" target="<?php echo esc_attr( $target ); ?>" rel="<?php echo esc_attr( $rel ); ?>" aria-label="<?php echo ( is_object( $list_data ) ) ? esc_html( $list_data->name ) : ''; ?>">
+								<a href="<?php echo isset( $list['link'] ) ? esc_url( $list['link'] ) : '#'; ?>" target="<?php echo esc_attr( $target ); ?>" rel="<?php echo esc_attr( $rel ); ?>" aria-label="<?php echo esc_attr( $link_label ); ?>">
 										<span class="ast-widget-icon <?php echo ( is_object( $list_data ) ) ? esc_html( $list_data->name ) : ''; ?>">
 											<?php if ( ! empty( $list_data->viewbox ) && ! empty( $list_data->path ) ) { ?>
 												<svg xmlns="http://www.w3.org/2000/svg" viewBox="<?php echo ( isset( $list_data->viewbox ) ) ? esc_attr( $list_data->viewbox ) : ''; ?>" width="<?php echo esc_attr( $icon_width ); ?>" height="<?php echo esc_attr( $icon_width ); ?>"><path d="<?php echo ( isset( $list_data->path ) ) ? esc_attr( $list_data->path ) : ''; ?>"></path></svg>

@@ -31,3 +31,7 @@
 .astra-widget-address address, .astra-widget-address cite {
     font-style: inherit;
 }
+
+.widget-address-field .address-icons {
+    fill: currentColor;
+}

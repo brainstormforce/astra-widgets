@@ -197,11 +197,14 @@ if ( ! class_exists( 'Astra_Widget_List_Icons' ) ) :
 
 							$list_data = json_decode( $list['icon'] );
 							$target    = ( 'same-page' === $list['link-target'] ) ? '_self' : '_blank';
-							$rel       = ( 'enable' === $list['nofollow'] ) ? 'noopener nofollow' : '';
+							$rel       = ( 'enable' === $list['nofollow'] ) ? 'noopener nofollow' : ( '_blank' === $target ? 'noopener' : '' );
+
+							// The visible item text is the accessible name; fall back to the icon name when there is no text.
+							$link_label = ! empty( $list['title'] ) ? $list['title'] : ( is_object( $list_data ) ? $list_data->name : '' );
 							?>
 							<li>
 								<div class="link">
-									<a href="<?php echo esc_url( $list['link'] ); ?>" class="list-item-link" target="<?php echo esc_attr( $target ); ?>" rel="<?php echo esc_attr( $rel ); ?>" aria-label="<?php echo ( is_object( $list_data ) ) ? esc_html( $list_data->name ) : ''; ?>">
+									<a href="<?php echo esc_url( $list['link'] ); ?>" class="list-item-link" target="<?php echo esc_attr( $target ); ?>" rel="<?php echo esc_attr( $rel ); ?>" aria-label="<?php echo esc_attr( $link_label ); ?>">
 									<?php if ( 'icon' === $list['imageoricon'] ) { ?>
 										<div class="icon">
 											<span class="<?php echo ( is_object( $list_data ) ) ? esc_attr( $list_data->name ) : ''; ?>">
@@ -528,7 +531,7 @@ if ( ! class_exists( 'Astra_Widget_List_Icons' ) ) :
 						'padding-bottom' => '0',
 					),
 					$id_base . '.astra-widget-list-icons ul li .link-text' => array(
-						'margin-left' => esc_attr( $space_btn_icon_text ) . 'px',
+						'margin-left' => astra_widget_get_css_value( $space_btn_icon_text, 'px' ),
 					),
 					$id_base . ' .list-item-link .icon' => array(
 						'background-color' => esc_attr( $background_color ),
