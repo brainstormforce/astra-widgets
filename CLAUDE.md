@@ -4,7 +4,7 @@
 
 Astra Widgets is a WordPress plugin by Brainstorm Force. Add address, social profiles, and list icon widgets to WordPress.
 
-- **Version:** 1.2.17
+- **Version:** 1.2.18
 - **Text Domain:** astra-widgets
 - **Main File:** astra-widgets.php
 - **Requires:** WordPress, PHP 5.6+

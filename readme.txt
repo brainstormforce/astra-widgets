@@ -3,9 +3,9 @@ Contributors: brainstormforce
 Donate link: https://www.paypal.me/BrainstormForce
 Tags: Address widget, Social profile widget, List icon widget, Social media, Add widget
 Requires at least: 4.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.2
-Stable tag: 1.2.17
+Stable tag: 1.2.18
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,12 @@ You can report the issue through our [Bug Bounty Program](https://brainstormforc
 3. Navigate to Appearance -> Widgets to access the widgets available from the plugin.
 
 == Changelog ==
+
+= 1.2.18 =
+- Improvement: Compatibility with WordPress 7.2.
+- Improvement: List Icons and Social Profiles links now use the item text as their accessible label.
+- Fix: Address widget icons were not visible on light backgrounds when no icon color was selected.
+- Fix: Removed invalid empty values from the widgets' generated CSS.
 
 = 1.2.17 =
 - Improved codebase for improved security. (Props to Patchstack.).

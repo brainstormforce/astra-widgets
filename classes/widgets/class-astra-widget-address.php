@@ -293,7 +293,7 @@ if ( ! class_exists( 'Astra_Widget_Address' ) ) :
 					'type'    => 'color',
 					'id'      => 'icon_color',
 					'name'    => __( 'Icon Color', 'astra-widgets' ),
-					'default' => ( isset( $instance['icon_color'] ) && ! empty( $instance['icon_color'] ) ) ? $instance['icon_color'] : '#fefefe',
+					'default' => ( isset( $instance['icon_color'] ) && ! empty( $instance['icon_color'] ) ) ? $instance['icon_color'] : '',
 				),
 				array(
 					'type'    => 'number',
@@ -335,14 +335,14 @@ if ( ! class_exists( 'Astra_Widget_Address' ) ) :
 						'fill' => esc_attr( $icon_color ),
 					),
 					$id_base . ' .widget-address .widget-address-field .address-meta' => array(
-						'margin-left' => esc_attr( $space_btn_icon_text ) . 'px',
+						'margin-left' => astra_widget_get_css_value( $space_btn_icon_text, 'px' ),
 					),
 					$id_base . ' .widget-address.widget-address-stack .widget-address-field' => array(
 						'padding-top'    => '0',
-						'padding-bottom' => esc_attr( $space_btn_address_fields ) . 'px',
+						'padding-bottom' => astra_widget_get_css_value( $space_btn_address_fields, 'px' ),
 					),
 					$id_base . ' .widget-address.widget-address-inline .widget-address-field' => array(
-						'padding-right' => esc_attr( $space_btn_address_fields ) . 'px',
+						'padding-right' => astra_widget_get_css_value( $space_btn_address_fields, 'px' ),
 					),
 					$id_base . ' .address .widget-address.widget-address-stack .widget-address-field:last-child' => array(
 						'padding-bottom' => '0',
