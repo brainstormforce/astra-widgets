@@ -176,9 +176,10 @@ if ( ! class_exists( 'Astra_Widget_List_Icons' ) ) :
 			$icon_color = isset( $instance['icon_color'] ) ? $instance['icon_color'] : '';
 
 			if ( ! empty( $width ) ) {
-				$image_width = 'style= max-width:' . esc_attr( $width ) . 'px';
+				// Cast to a plain integer so the unquoted attribute below can't be broken out of.
+				$image_width = 'max-width:' . absint( $width ) . 'px';
 			} else {
-				$image_width = 'style= max-width: 15px';
+				$image_width = 'max-width:15px';
 			}
 
 			$list  = $this->get_fields( 'list', array() );
@@ -214,7 +215,7 @@ if ( ! class_exists( 'Astra_Widget_List_Icons' ) ) :
 											</span>
 										</div>
 									<?php } else { ?>
-										<div class="image" <?php echo ( isset( $image_width ) ) ? esc_attr( $image_width ) : ''; ?>>
+										<div class="image" style="<?php echo ( isset( $image_width ) ) ? esc_attr( $image_width ) : ''; ?>">
 											<?php echo wp_get_attachment_image( $list['image'] ); ?>
 										</div>
 									<?php } ?>
@@ -258,6 +259,11 @@ if ( ! class_exists( 'Astra_Widget_List_Icons' ) ) :
 						}
 					}
 				}
+			}
+
+			// Sanitize width field specifically to prevent XSS attacks.
+			if ( isset( $instance['width'] ) ) {
+				$instance['width'] = ( '' === $instance['width'] ) ? '' : (string) absint( $instance['width'] );
 			}
 
 			/**

@@ -82,6 +82,9 @@ You can report the issue through our [Bug Bounty Program](https://brainstormforc
 
 == Changelog ==
 
+= 1.2.19 =
+- Security: Fixed a vulnerability in the List Icons widget (Contributor+). Props - Yukou Tashiro / Patchstack.
+
 = 1.2.18 =
 - Improvement: Compatibility with WordPress 7.2.
 - Improvement: List Icons and Social Profiles links now use the item text as their accessible label.
