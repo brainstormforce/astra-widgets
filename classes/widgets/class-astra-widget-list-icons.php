@@ -479,7 +479,7 @@ if ( ! class_exists( 'Astra_Widget_List_Icons' ) ) :
 			if ( array_key_exists( $this->number, $instances ) ) {
 				$instance = $instances[ $this->number ];
 
-				$width               = isset( $instance['width'] ) ? $instance['width'] : '';
+				$width               = isset( $instance['width'] ) && '' !== $instance['width'] ? (string) absint( $instance['width'] ) : '';
 				$space_btn_list      = isset( $instance['space_btn_list'] ) ? $instance['space_btn_list'] : '';
 				$space_btn_icon_text = isset( $instance['space_btn_icon_text'] ) ? $instance['space_btn_icon_text'] : '';
 				$background_color    = isset( $instance['background_color'] ) ? $instance['background_color'] : '';
