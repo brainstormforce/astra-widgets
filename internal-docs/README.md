@@ -7,7 +7,7 @@
 | Key | Value |
 |-----|-------|
 | **Plugin Name** | Astra Widgets |
-| **Version** | 1.2.18 |
+| **Version** | 1.2.19 |
 | **Text Domain** | astra-widgets |
 | **Main File** | `astra-widgets.php` |
 | **PHP Files** | 12 |
