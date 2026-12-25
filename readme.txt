@@ -5,7 +5,7 @@ Tags: Address widget, Social profile widget, List icon widget, Social media, Add
 Requires at least: 4.7
 Tested up to: 7.2
 Requires PHP: 5.2
-Stable tag: 1.2.18
+Stable tag: 1.2.19
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,9 @@ You can report the issue through our [Bug Bounty Program](https://brainstormforc
 3. Navigate to Appearance -> Widgets to access the widgets available from the plugin.
 
 == Changelog ==
+
+= 1.2.19 =
+- Security: Fixed a vulnerability in the List Icons widget (Contributor+). Props - Yukou Tashiro / Patchstack.
 
 = 1.2.18 =
 - Improvement: Compatibility with WordPress 7.2.
