@@ -33,7 +33,7 @@
     "postcss-flexibility": "^2.0.0"
   },
   "dependencies": {
-    "browser-sync": "^2.26.13",
+    "browser-sync": "^2.29.3",
     "node-sass": "^4.12.0"
   }
 }
